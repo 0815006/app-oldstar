@@ -1,0 +1,31 @@
+{
+  "name": "web-oldstar-vue",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vue-cli-service serve",
+    "build:prod": "vue-cli-service build",
+    "lint": "eslint --ext .js,.vue src"
+  },
+  "dependencies": {
+    "axios": "0.18.1",
+    "core-js": "^3.27.0",
+    "element-ui": "2.13.2",
+    "js-cookie": "^3.0.1",
+    "normalize.css": "7.0.0",
+    "nprogress": "0.2.0",
+    "vue": "2.6.10",
+    "vue-router": "3.0.2",
+    "vuex": "3.1.0"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "^4.4.4",
+    "@vue/cli-service": "4.4.4",
+    "sass": "1.26.2",
+    "sass-loader": "8.0.2",
+    "vue-template-compiler": "2.6.10"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions"
+  ]
+}
