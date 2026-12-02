@@ -88,7 +88,7 @@
     * **拦截器**：需处理 `code !== 200` 的情况并给出提示。
 
 ### 3.3 用户身份标识传输规范（7 位工号，对齐 aicode-v1 模式）
-* **无登录体系**：所有请求在 HTTP Header 的 **`token`** 字段携带当前操作人的 **7 位工号**（纯数字，如 `2036377`），标记"是谁在操作"。`token` 即工号本身，不是 JWT/Session 凭证，后端不签名校验。
+* **无登录体系**：所有请求在 HTTP Header 的 **`token`** 字段携带当前操作人的 **7 位工号**（纯数字，如 `1000001`），标记"是谁在操作"。`token` 即工号本身，不是 JWT/Session 凭证，后端不签名校验。请求身份以页面左下角选中的用户工号为准（store 初始化/切换时同步写入 `currentUser.js`）。
 * **前端**：`src/utils/currentUser.js` 统一管理（localStorage 存储并校验 `/^\d{7}$/`），axios 请求拦截器统一注入 `config.headers['token'] = getCurrentEmpNo()`。
 * **后端**：Controller 统一 `@RequestHeader(value = "token", required = false) String token` 接收，经 `EmpNoUtil.resolveEmpNo(token)` 白名单校验，非法返回 `null` 并拒绝请求；合法工号即 `userId`，用于数据归属与操作留痕。
 

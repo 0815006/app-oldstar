@@ -1,12 +1,13 @@
 import { getSysUser } from '@/api/user'
-import { setCurrentEmpNo, getCurrentEmpNo } from '@/utils/currentUser'
+import { setCurrentEmpNo, getCurrentEmpNo, isEmpNoValid } from '@/utils/currentUser'
 
 /**
  * 用户模块：当前选中的用户（记录在 sys_user 表）
  * 工号/姓名/部门 对应 user_id / username / department
  * 仅通过输入 7 位工号切换：表中无此人时仅记录工号，姓名/部门留空
  *
- * 工号即请求身份：切换时同步写入 utils/currentUser（localStorage app_current_emp_no），
+ * 工号即请求身份（token header）：以本模块左下角选中的工号为准，
+ * 初始化与切换时同步写入 utils/currentUser（localStorage app_current_emp_no），
  * axios 拦截器据此把工号放入后续请求的 token header。
  */
 const STORAGE_KEY = 'oldstar_current_user'
@@ -19,9 +20,16 @@ function loadSaved() {
   }
 }
 
+// 初始化：页面刷新后，将左下角已选用户的工号同步为请求身份（token header），
+// 保证首次请求携带的工号与左下角显示一致（而非 currentUser 的默认兜底工号）
+const savedUser = loadSaved()
+if (savedUser && isEmpNoValid(savedUser.userId)) {
+  setCurrentEmpNo(savedUser.userId)
+}
+
 const state = {
   // 当前用户 { userId, username, department }；username/department 可能为空（手动输入工号且表中无此人）
-  currentUser: loadSaved()
+  currentUser: savedUser
 }
 
 const mutations = {

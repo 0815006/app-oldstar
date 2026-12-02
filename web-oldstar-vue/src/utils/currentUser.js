@@ -8,7 +8,7 @@
  */
 const USER_TOKEN_KEY = 'app_current_emp_no'
 const USER_TOKEN_EXPIRE_KEY = 'app_current_emp_no_expire_at'
-const DEFAULT_EMP_NO = '2036377'
+const DEFAULT_EMP_NO = '1000001'
 const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000
 
 function isValidEmpNo(empNo) {
