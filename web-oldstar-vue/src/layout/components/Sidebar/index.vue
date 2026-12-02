@@ -55,7 +55,9 @@ export default {
 <style lang="scss" scoped>
 .sidebar {
   width: 260px;
-  height: 100vh;
+  // 底部留出 UserBar（用户信息栏）的空间
+  height: calc(100vh - 65px);
+  min-height: 0;
   background: #fff;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
   display: flex;

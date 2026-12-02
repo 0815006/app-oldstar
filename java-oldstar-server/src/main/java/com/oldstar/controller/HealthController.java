@@ -1,5 +1,6 @@
 package com.oldstar.controller;
 
+import com.oldstar.bean.ResultBean;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,15 +16,11 @@ import java.util.Map;
 public class HealthController {
 
     @GetMapping("/health")
-    public Map<String, Object> health() {
-        Map<String, Object> result = new LinkedHashMap<>();
-        result.put("code", 200);
-        result.put("message", "success");
+    public ResultBean health() {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("status", "UP");
         data.put("service", "oldstar-server");
         data.put("timestamp", System.currentTimeMillis());
-        result.put("data", data);
-        return result;
+        return ResultBean.success(data);
     }
 }
