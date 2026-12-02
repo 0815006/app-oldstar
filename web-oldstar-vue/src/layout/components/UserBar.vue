@@ -58,6 +58,7 @@
 <script>
 import { mapState } from 'vuex'
 import { getSysUser } from '@/api/user'
+import { isEmpNoValid } from '@/utils/currentUser'
 
 export default {
   name: 'UserBar',
@@ -115,6 +116,11 @@ export default {
         this.$message.warning('请输入7位工号')
         return
       }
+      // 身份标识校验：必须是纯 7 位数字（该工号将作为后续请求的 token header）
+      if (!isEmpNoValid(id)) {
+        this.$message.warning('员工号必须是7位数字')
+        return
+      }
       this.$store.dispatch('user/SwitchUser', id).then(user => {
         this.popVisible = false
         this.preview = null
@@ -123,6 +129,8 @@ export default {
         } else {
           this.$message.success(`已切换为工号 ${user.userId}（用户表中无此人）`)
         }
+      }).catch(e => {
+        this.$message.error((e && e.message) || '切换失败')
       })
     }
   }

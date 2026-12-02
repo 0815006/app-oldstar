@@ -1,9 +1,13 @@
 import { getSysUser } from '@/api/user'
+import { setCurrentEmpNo, getCurrentEmpNo } from '@/utils/currentUser'
 
 /**
  * 用户模块：当前选中的用户（记录在 sys_user 表）
  * 工号/姓名/部门 对应 user_id / username / department
  * 仅通过输入 7 位工号切换：表中无此人时仅记录工号，姓名/部门留空
+ *
+ * 工号即请求身份：切换时同步写入 utils/currentUser（localStorage app_current_emp_no），
+ * axios 拦截器据此把工号放入后续请求的 token header。
  */
 const STORAGE_KEY = 'oldstar_current_user'
 
@@ -44,6 +48,12 @@ const actions = {
       }
       commit('SET_CURRENT_USER', user)
       localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
+      // 同步请求身份：后续请求 token header 携带该工号
+      try {
+        setCurrentEmpNo(user.userId)
+      } catch (e) {
+        return Promise.reject(e)
+      }
       return user
     })
   },
@@ -53,6 +63,8 @@ const actions = {
   ClearUser({ commit }) {
     commit('SET_CURRENT_USER', null)
     localStorage.removeItem(STORAGE_KEY)
+    // 身份回落到默认工号，保证后续请求 token header 始终是合法 7 位数字
+    setCurrentEmpNo(getCurrentEmpNo())
   }
 }
 

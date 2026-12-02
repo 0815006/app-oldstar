@@ -84,11 +84,16 @@
 * **API 集中化**：必须在 `src/api/` 目录下创建 **`.js`** 文件统一管理接口函数（按业务域拆分）。
 * **接口路径**：请求路径必须与后端 `/api` 前缀保持一致。
 * **Axios 封装**：
-    * 封装位于 `src/utils/request.js`，行为对齐目标工程（token 请求头、code 判断、登录失效跳转、导出下载特殊处理）。
+    * 封装位于 `src/utils/request.js`，行为对齐目标工程（token 请求头、code 判断、导出下载特殊处理）。
     * **拦截器**：需处理 `code !== 200` 的情况并给出提示。
 
-### 3.3 安全预处理
-* **前端加密**：用户登录提交前，使用 `crypto-js` 对密码进行处理（目标工程使用 crypto-js 3.2.1 / jsencrypt）。
+### 3.3 用户身份标识传输规范（7 位工号，对齐 aicode-v1 模式）
+* **无登录体系**：所有请求在 HTTP Header 的 **`token`** 字段携带当前操作人的 **7 位工号**（纯数字，如 `2036377`），标记"是谁在操作"。`token` 即工号本身，不是 JWT/Session 凭证，后端不签名校验。
+* **前端**：`src/utils/currentUser.js` 统一管理（localStorage 存储并校验 `/^\d{7}$/`），axios 请求拦截器统一注入 `config.headers['token'] = getCurrentEmpNo()`。
+* **后端**：Controller 统一 `@RequestHeader(value = "token", required = false) String token` 接收，经 `EmpNoUtil.resolveEmpNo(token)` 白名单校验，非法返回 `null` 并拒绝请求；合法工号即 `userId`，用于数据归属与操作留痕。
+
+### 3.4 安全预处理
+* **前端加密**：如涉及登录提交，使用 `crypto-js` 对密码进行处理（目标工程使用 crypto-js 3.2.1 / jsencrypt）。
 
 ---
 

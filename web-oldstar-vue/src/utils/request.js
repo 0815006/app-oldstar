@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { Message } from 'element-ui'
+import { getCurrentEmpNo } from '@/utils/currentUser'
 
 // create an axios instance
 const service = axios.create({
@@ -7,9 +8,10 @@ const service = axios.create({
   timeout: 600 * 1000 // request timeout
 })
 
-// request interceptor（当前项目无登录环节，不携带 token）
+// request interceptor（无登录体系：token header 携带当前操作人 7 位工号）
 service.interceptors.request.use(
   config => {
+    config.headers['token'] = getCurrentEmpNo()
     return config
   },
   error => {
