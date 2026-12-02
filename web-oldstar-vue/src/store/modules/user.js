@@ -16,16 +16,11 @@ function loadSaved() {
 }
 
 const state = {
-  // 登录 token（预留，登录功能接入后由登录接口写入）
-  token: '',
   // 当前用户 { userId, username, department }；username/department 可能为空（手动输入工号且表中无此人）
   currentUser: loadSaved()
 }
 
 const mutations = {
-  SET_TOKEN(state, token) {
-    state.token = token || ''
-  },
   SET_CURRENT_USER(state, user) {
     state.currentUser = user
   }

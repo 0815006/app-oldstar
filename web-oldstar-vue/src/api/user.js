@@ -6,7 +6,7 @@ import request from '@/utils/request'
  */
 export function listSysUser(keyword) {
   return request({
-    url: '/api/sysUser/list',
+    url: '/sysUser/list',
     method: 'get',
     params: { keyword }
   })
@@ -18,7 +18,7 @@ export function listSysUser(keyword) {
  */
 export function getSysUser(userId) {
   return request({
-    url: '/api/sysUser/get',
+    url: '/sysUser/get',
     method: 'get',
     params: { userId }
   })

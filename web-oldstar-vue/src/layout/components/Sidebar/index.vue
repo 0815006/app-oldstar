@@ -20,7 +20,6 @@
 <script>
 import { mapState } from 'vuex'
 import SidebarItem from './SidebarItem'
-import routes from '@/router'
 
 export default {
   name: 'Sidebar',
@@ -46,7 +45,8 @@ export default {
       return path
     },
     menuRoutes() {
-      return this.sidebarRoutes.filter(route => !route.hidden)
+      // 防御：循环依赖等极端情况下 routes 可能尚未就绪，避免渲染报错
+      return (this.sidebarRoutes || []).filter(route => !route.hidden)
     }
   }
 }

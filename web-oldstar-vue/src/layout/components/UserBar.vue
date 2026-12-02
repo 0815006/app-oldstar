@@ -35,11 +35,21 @@
       <!-- 参考元素：左下角个人信息栏位 -->
       <template slot="reference">
         <div v-if="currentUser" class="user-info">
-          <span class="user-name" :class="{ placeholder: !currentUser.username }">{{ currentUser.username || '-' }}</span>
-          <span class="user-dept" :class="{ placeholder: !currentUser.department }">{{ currentUser.department || '-' }}</span>
+          <!-- 第一行：用户名 + 工号 -->
+          <div class="info-top">
+            <span class="user-name" :class="{ placeholder: !currentUser.username }">{{ currentUser.username || '-' }}</span>
+            <span class="user-id">{{ currentUser.userId }}</span>
+          </div>
+          <!-- 第二行：部门 -->
+          <div class="user-dept" :class="{ placeholder: !currentUser.department }">{{ currentUser.department || '-' }}</div>
         </div>
-        <span v-else class="user-empty">未选择用户，点击设置</span>
-        <span class="user-id">{{ currentUser ? currentUser.userId : '工号' }}</span>
+        <div v-else class="user-info">
+          <div class="info-top">
+            <span class="user-empty">未选择用户，点击设置</span>
+            <span class="user-id is-empty">工号</span>
+          </div>
+          <div class="user-dept placeholder">-</div>
+        </div>
       </template>
     </el-popover>
   </div>
@@ -121,19 +131,27 @@ export default {
 
 <style lang="scss" scoped>
 .user-bar {
-  padding: 10px 16px;
+  padding: 8px 16px;
   border-top: 1px solid #f0f0f0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
+  min-height: 48px;
   background: #fff;
   cursor: pointer;
 
   .user-info {
+    width: 100%;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+
+    // 第一行：用户名（左） + 工号（右）
+    .info-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      overflow: hidden;
+    }
 
     .user-name {
       font-size: 13px;
@@ -144,7 +162,21 @@ export default {
       text-overflow: ellipsis;
     }
 
+    .user-id {
+      font-size: 12px;
+      color: #409eff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 8px;
+
+      &.is-empty {
+        color: #c0c4cc;
+      }
+    }
+
+    // 第二行：部门
     .user-dept {
+      margin-top: 2px;
       font-size: 12px;
       color: #909399;
       white-space: nowrap;
@@ -157,17 +189,12 @@ export default {
     }
   }
 
-  .user-id {
-    font-size: 12px;
-    color: #409eff;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-left: 8px;
-  }
-
   .user-empty {
     font-size: 12px;
     color: #409eff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 </style>
