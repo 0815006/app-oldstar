@@ -53,6 +53,15 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Wiki 业务异常：消息原样返回给前端
+     */
+    @ExceptionHandler(WikiBizException.class)
+    public ResultBean handleWikiBiz(WikiBizException e) {
+        logger.warn("Wiki 业务异常: {}", e.getMessage());
+        return ResultBean.error(ErrorEnum.记录不存在, e.getMessage());
+    }
+
+    /**
      * 兜底异常
      */
     @ExceptionHandler(Exception.class)

@@ -1,32 +1,15 @@
 <template>
   <div class="sidebar-item">
-    <!-- 只有一个子菜单且不 alwaysShow：直接渲染叶子 -->
-    <template v-if="hasOneShowingChild(item.children) && !item.alwaysShow">
-      <el-menu-item
-        v-if="onlyOneChild && !onlyOneChild.hidden"
-        :index="resolvePath(onlyOneChild.path)"
-        @click="navigateTo(resolvePath(onlyOneChild.path))"
-      >
-        <i v-if="onlyOneChild.meta && onlyOneChild.meta.icon" :class="onlyOneChild.meta.icon" />
-        <span slot="title">{{ onlyOneChild.meta ? onlyOneChild.meta.title : '' }}</span>
-      </el-menu-item>
-    </template>
-
-    <!-- 有多个子菜单：渲染子菜单组 -->
-    <el-submenu v-else :index="resolvePath(item.path)">
-      <template slot="title">
-        <i v-if="item.meta && item.meta.icon" :class="item.meta.icon" />
-        <span>{{ item.meta ? item.meta.title : '' }}</span>
-      </template>
-      <template v-for="child in item.children">
-        <sidebar-item
-          v-if="!child.hidden"
-          :key="child.path"
-          :item="child"
-          :base-path="resolvePath(child.path)"
-        />
-      </template>
-    </el-submenu>
+    <!-- 单层扁平菜单：所有可见子路由渲染为顶层菜单项 -->
+    <el-menu-item
+      v-for="child in visibleChildren"
+      :key="child.path"
+      :index="resolvePath(child.path)"
+      @click="navigateTo(resolvePath(child.path))"
+    >
+      <i v-if="child.meta && child.meta.icon" :class="child.meta.icon" />
+      <span slot="title">{{ child.meta ? child.meta.title : '' }}</span>
+    </el-menu-item>
   </div>
 </template>
 
@@ -43,20 +26,12 @@ export default {
       default: ''
     }
   },
-  data() {
-    return {
-      onlyOneChild: null
+  computed: {
+    visibleChildren() {
+      return (item => (item.children || []).filter(c => !c.hidden))(this.item)
     }
   },
   methods: {
-    hasOneShowingChild(children = []) {
-      const showingChildren = (children || []).filter(item => !item.hidden)
-      if (showingChildren.length === 1) {
-        this.onlyOneChild = showingChildren[0]
-        return true
-      }
-      return false
-    },
     resolvePath(routePath) {
       if (!routePath) return this.basePath
       if (/^https?:\/\//.test(routePath)) return routePath

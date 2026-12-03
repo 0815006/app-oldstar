@@ -20,6 +20,12 @@ export const constantRoutes = [
         name: 'Health',
         component: () => import('@/views/health/index'),
         meta: { title: '健康检查', icon: 'dashboard' }
+      },
+      {
+        path: 'wiki',
+        name: 'Wiki',
+        component: () => import('@/views/wiki/index'),
+        meta: { title: 'Wiki 文档', icon: 'documentation' }
       }
     ]
   },
